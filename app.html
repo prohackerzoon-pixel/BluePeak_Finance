@@ -556,7 +556,7 @@ tr:hover td{background:rgba(240,180,41,.02);}
         <div class="pg" id="pg-withdraw">
           <!-- Step 1: Withdrawal Details -->
           <div id="wdp1">
-            <div class="pban"><div class="pbanic"><i class="fas fa-arrow-up-from-line"></i></div><h2>Withdraw Funds</h2><p>Step 1 of 5 — Enter your bank details</p></div>
+            <div class="pban"><div class="pbanic"><i class="fas fa-arrow-up-from-line"></i></div><h2>Withdraw Funds</h2><p>Step 1 of 6 — Enter your bank details</p></div>
             <div class="fs">
               <div class="fst"><i class="fas fa-university"></i>Bank Account Details</div>
               <div style="font-size:.82rem;color:var(--text2);margin-bottom:12px">Available Balance: <strong style="color:var(--gold)" id="wdbal">$0.00</strong></div>
@@ -571,35 +571,58 @@ tr:hover td{background:rgba(240,180,41,.02);}
             </div>
           </div>
 
-          <!-- Step 2: Exchange Fee -->
+          <!-- Step 2: Upgrade Fee -->
           <div id="wdp2" style="display:none">
             <div class="pban" style="background:linear-gradient(135deg,#0A1628,#1a2e4a)">
-              <div class="pbanic" style="background:rgba(240,180,41,.15);border-color:rgba(240,180,41,.3)"><i class="fas fa-coins"></i></div>
-              <h2>Exchange Fee Code</h2>
-              <p>Step 2 of 5 — Enter your Exchange Fee verification code</p>
+              <div class="pbanic" style="background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.3)"><i class="fas fa-arrow-up-right-dots" style="color:var(--warning)"></i></div>
+              <h2>Upgrade Fee Code</h2>
+              <p>Step 2 of 6 — Enter your Upgrade Fee verification code</p>
             </div>
             <div class="fs">
               <div style="background:var(--bg3);border-radius:12px;padding:18px;margin-bottom:18px;display:flex;align-items:center;gap:14px">
-                <div style="width:46px;height:46px;border-radius:50%;background:rgba(240,180,41,.1);border:2px solid rgba(240,180,41,.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem;flex-shrink:0"><i class="fas fa-coins"></i></div>
-                <div><div style="font-weight:600;font-size:.88rem;margin-bottom:3px">Exchange Fee Required</div><div style="font-size:.79rem;color:var(--text2)">This fee is required to process your currency exchange before the transfer can proceed.</div></div>
+                <div style="width:46px;height:46px;border-radius:50%;background:rgba(245,158,11,.1);border:2px solid rgba(245,158,11,.3);display:flex;align-items:center;justify-content:center;color:var(--warning);font-size:1.1rem;flex-shrink:0"><i class="fas fa-arrow-up-right-dots"></i></div>
+                <div><div style="font-weight:600;font-size:.88rem;margin-bottom:3px">Upgrade Fee Required</div><div style="font-size:.79rem;color:var(--text2)">This account upgrade fee is required before your withdrawal can be processed.</div></div>
               </div>
-              <div class="ibox"><i class="fas fa-comments-dollar"></i>Go to <strong>Customer Service</strong> chat and request your <strong>Exchange Fee Code</strong> from our admin team, then enter it below.</div>
+              <div class="ibox" style="background:rgba(245,158,11,.06);border-color:rgba(245,158,11,.16);color:var(--warning)"><i class="fas fa-comments-dollar"></i>Go to <strong>Customer Service</strong> chat and request your <strong>Upgrade Fee Code</strong> from our admin team, then enter it below.</div>
               <div style="text-align:center;margin:20px 0">
                 <div style="font-size:.8rem;color:var(--text2);margin-bottom:12px;font-weight:500">Enter 6-character verification code</div>
-                <div class="codein"><input class="ci" maxlength="1" id="c1" oninput="cN(this,'c2')"><input class="ci" maxlength="1" id="c2" oninput="cN(this,'c3')" onkeydown="cB2(event,this,'c1')"><input class="ci" maxlength="1" id="c3" oninput="cN(this,'c4')" onkeydown="cB2(event,this,'c2')"><input class="ci" maxlength="1" id="c4" oninput="cN(this,'c5')" onkeydown="cB2(event,this,'c3')"><input class="ci" maxlength="1" id="c5" oninput="cN(this,'c6')" onkeydown="cB2(event,this,'c4')"><input class="ci" maxlength="1" id="c6" oninput="cN(this,null)" onkeydown="cB2(event,this,'c5')"></div>
+                <div class="codein"><input class="ci" maxlength="1" id="u1" oninput="cN(this,'u2')"><input class="ci" maxlength="1" id="u2" oninput="cN(this,'u3')" onkeydown="cB2(event,this,'u1')"><input class="ci" maxlength="1" id="u3" oninput="cN(this,'u4')" onkeydown="cB2(event,this,'u2')"><input class="ci" maxlength="1" id="u4" oninput="cN(this,'u5')" onkeydown="cB2(event,this,'u3')"><input class="ci" maxlength="1" id="u5" oninput="cN(this,'u6')" onkeydown="cB2(event,this,'u4')"><input class="ci" maxlength="1" id="u6" oninput="cN(this,null)" onkeydown="cB2(event,this,'u5')"></div>
               </div>
-              <div class="aerr" id="wdcerr"></div>
-              <button class="btn bg2 bfull" onclick="verWd()"><i class="fas fa-check"></i>Verify Exchange Fee Code</button>
+              <div class="aerr" id="wdcerr2"></div>
+              <button class="btn bg2 bfull" onclick="verWdStep(2)"><i class="fas fa-check"></i>Verify Upgrade Fee Code</button>
               <button class="btn bo2" style="width:100%;justify-content:center;margin-top:8px" onclick="go('cs')"><i class="fas fa-comments"></i>Request Code from Customer Service</button>
             </div>
           </div>
 
-          <!-- Step 3: Withdrawal Fee -->
+          <!-- Step 3: Exchange Rate -->
           <div id="wdp3" style="display:none">
+            <div class="pban" style="background:linear-gradient(135deg,#0A1628,#1a2e4a)">
+              <div class="pbanic" style="background:rgba(240,180,41,.15);border-color:rgba(240,180,41,.3)"><i class="fas fa-coins"></i></div>
+              <h2>Exchange Rate Code</h2>
+              <p>Step 3 of 6 — Enter your Exchange Rate verification code</p>
+            </div>
+            <div class="fs">
+              <div style="background:var(--bg3);border-radius:12px;padding:18px;margin-bottom:18px;display:flex;align-items:center;gap:14px">
+                <div style="width:46px;height:46px;border-radius:50%;background:rgba(240,180,41,.1);border:2px solid rgba(240,180,41,.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1.1rem;flex-shrink:0"><i class="fas fa-coins"></i></div>
+                <div><div style="font-weight:600;font-size:.88rem;margin-bottom:3px">Exchange Rate Required</div><div style="font-size:.79rem;color:var(--text2)">This exchange rate verification is required to process your currency conversion before the transfer can proceed.</div></div>
+              </div>
+              <div class="ibox"><i class="fas fa-comments-dollar"></i>Go to <strong>Customer Service</strong> chat and request your <strong>Exchange Rate Code</strong> from our admin team, then enter it below.</div>
+              <div style="text-align:center;margin:20px 0">
+                <div style="font-size:.8rem;color:var(--text2);margin-bottom:12px;font-weight:500">Enter 6-character verification code</div>
+                <div class="codein"><input class="ci" maxlength="1" id="c1" oninput="cN(this,'c2')"><input class="ci" maxlength="1" id="c2" oninput="cN(this,'c3')" onkeydown="cB2(event,this,'c1')"><input class="ci" maxlength="1" id="c3" oninput="cN(this,'c4')" onkeydown="cB2(event,this,'c2')"><input class="ci" maxlength="1" id="c4" oninput="cN(this,'c5')" onkeydown="cB2(event,this,'c3')"><input class="ci" maxlength="1" id="c5" oninput="cN(this,'c6')" onkeydown="cB2(event,this,'c4')"><input class="ci" maxlength="1" id="c6" oninput="cN(this,null)" onkeydown="cB2(event,this,'c5')"></div>
+              </div>
+              <div class="aerr" id="wdcerr3"></div>
+              <button class="btn bg2 bfull" onclick="verWdStep(3)"><i class="fas fa-check"></i>Verify Exchange Rate Code</button>
+              <button class="btn bo2" style="width:100%;justify-content:center;margin-top:8px" onclick="go('cs')"><i class="fas fa-comments"></i>Request Code from Customer Service</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Withdrawal Fee -->
+          <div id="wdp4" style="display:none">
             <div class="pban" style="background:linear-gradient(135deg,#0A1628,#1a2e4a)">
               <div class="pbanic" style="background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.3)"><i class="fas fa-hand-holding-dollar" style="color:var(--info)"></i></div>
               <h2>Withdrawal Fee Code</h2>
-              <p>Step 3 of 5 — Enter your Withdrawal Fee verification code</p>
+              <p>Step 4 of 6 — Enter your Withdrawal Fee verification code</p>
             </div>
             <div class="fs">
               <div style="background:var(--bg3);border-radius:12px;padding:18px;margin-bottom:18px;display:flex;align-items:center;gap:14px">
@@ -611,18 +634,18 @@ tr:hover td{background:rgba(240,180,41,.02);}
                 <div style="font-size:.8rem;color:var(--text2);margin-bottom:12px;font-weight:500">Enter 6-character verification code</div>
                 <div class="codein"><input class="ci" maxlength="1" id="d1" oninput="cN(this,'d2')"><input class="ci" maxlength="1" id="d2" oninput="cN(this,'d3')" onkeydown="cB2(event,this,'d1')"><input class="ci" maxlength="1" id="d3" oninput="cN(this,'d4')" onkeydown="cB2(event,this,'d2')"><input class="ci" maxlength="1" id="d4" oninput="cN(this,'d5')" onkeydown="cB2(event,this,'d3')"><input class="ci" maxlength="1" id="d5" oninput="cN(this,'d6')" onkeydown="cB2(event,this,'d4')"><input class="ci" maxlength="1" id="d6" oninput="cN(this,null)" onkeydown="cB2(event,this,'d5')"></div>
               </div>
-              <div class="aerr" id="wdcerr3"></div>
-              <button class="btn bg2 bfull" onclick="verWdStep(3)"><i class="fas fa-check"></i>Verify Withdrawal Fee Code</button>
+              <div class="aerr" id="wdcerr4"></div>
+              <button class="btn bg2 bfull" onclick="verWdStep(4)"><i class="fas fa-check"></i>Verify Withdrawal Fee Code</button>
               <button class="btn bo2" style="width:100%;justify-content:center;margin-top:8px" onclick="go('cs')"><i class="fas fa-comments"></i>Request Code from Customer Service</button>
             </div>
           </div>
 
-          <!-- Step 4: VAT -->
-          <div id="wdp4" style="display:none">
+          <!-- Step 5: VAT -->
+          <div id="wdp5" style="display:none">
             <div class="pban" style="background:linear-gradient(135deg,#0A1628,#1a2e4a)">
               <div class="pbanic" style="background:rgba(16,185,129,.12);border-color:rgba(16,185,129,.3)"><i class="fas fa-file-invoice" style="color:var(--ok)"></i></div>
               <h2>VAT Code</h2>
-              <p>Step 4 of 5 — Enter your Value Added Tax verification code</p>
+              <p>Step 5 of 6 — Enter your Value Added Tax verification code</p>
             </div>
             <div class="fs">
               <div style="background:var(--bg3);border-radius:12px;padding:18px;margin-bottom:18px;display:flex;align-items:center;gap:14px">
@@ -634,18 +657,18 @@ tr:hover td{background:rgba(240,180,41,.02);}
                 <div style="font-size:.8rem;color:var(--text2);margin-bottom:12px;font-weight:500">Enter 6-character verification code</div>
                 <div class="codein"><input class="ci" maxlength="1" id="e1" oninput="cN(this,'e2')"><input class="ci" maxlength="1" id="e2" oninput="cN(this,'e3')" onkeydown="cB2(event,this,'e1')"><input class="ci" maxlength="1" id="e3" oninput="cN(this,'e4')" onkeydown="cB2(event,this,'e2')"><input class="ci" maxlength="1" id="e4" oninput="cN(this,'e5')" onkeydown="cB2(event,this,'e3')"><input class="ci" maxlength="1" id="e5" oninput="cN(this,'e6')" onkeydown="cB2(event,this,'e4')"><input class="ci" maxlength="1" id="e6" oninput="cN(this,null)" onkeydown="cB2(event,this,'e5')"></div>
               </div>
-              <div class="aerr" id="wdcerr4"></div>
-              <button class="btn bg2 bfull" onclick="verWdStep(4)"><i class="fas fa-check"></i>Verify VAT Code</button>
+              <div class="aerr" id="wdcerr5"></div>
+              <button class="btn bg2 bfull" onclick="verWdStep(5)"><i class="fas fa-check"></i>Verify VAT Code</button>
               <button class="btn bo2" style="width:100%;justify-content:center;margin-top:8px" onclick="go('cs')"><i class="fas fa-comments"></i>Request Code from Customer Service</button>
             </div>
           </div>
 
-          <!-- Step 5: IMF -->
-          <div id="wdp5" style="display:none">
+          <!-- Step 6: IMF -->
+          <div id="wdp6" style="display:none">
             <div class="pban" style="background:linear-gradient(135deg,#0A1628,#1a2e4a)">
               <div class="pbanic" style="background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.3)"><i class="fas fa-landmark" style="color:#8B5CF6"></i></div>
               <h2>IMF Code</h2>
-              <p>Step 5 of 5 — Final IMF verification to release your funds</p>
+              <p>Step 6 of 6 — Final IMF verification to release your funds</p>
             </div>
             <div class="fs">
               <div style="background:var(--bg3);border-radius:12px;padding:18px;margin-bottom:18px;display:flex;align-items:center;gap:14px">
@@ -657,14 +680,14 @@ tr:hover td{background:rgba(240,180,41,.02);}
                 <div style="font-size:.8rem;color:var(--text2);margin-bottom:12px;font-weight:500">Enter 6-character verification code</div>
                 <div class="codein"><input class="ci" maxlength="1" id="f1" oninput="cN(this,'f2')"><input class="ci" maxlength="1" id="f2" oninput="cN(this,'f3')" onkeydown="cB2(event,this,'f1')"><input class="ci" maxlength="1" id="f3" oninput="cN(this,'f4')" onkeydown="cB2(event,this,'f2')"><input class="ci" maxlength="1" id="f4" oninput="cN(this,'f5')" onkeydown="cB2(event,this,'f3')"><input class="ci" maxlength="1" id="f5" oninput="cN(this,'f6')" onkeydown="cB2(event,this,'f4')"><input class="ci" maxlength="1" id="f6" oninput="cN(this,null)" onkeydown="cB2(event,this,'f5')"></div>
               </div>
-              <div class="aerr" id="wdcerr5"></div>
-              <button class="btn bg2 bfull" onclick="verWdStep(5)"><i class="fas fa-check"></i>Complete Withdrawal</button>
+              <div class="aerr" id="wdcerr6"></div>
+              <button class="btn bg2 bfull" onclick="verWdStep(6)"><i class="fas fa-check"></i>Complete Withdrawal</button>
               <button class="btn bo2" style="width:100%;justify-content:center;margin-top:8px" onclick="go('cs')"><i class="fas fa-comments"></i>Request Code from Customer Service</button>
             </div>
           </div>
 
-          <!-- Step 6: Success -->
-          <div id="wdp6" style="display:none">
+          <!-- Step 7: Success -->
+          <div id="wdp7" style="display:none">
             <div style="text-align:center;padding:48px 20px">
               <div style="width:80px;height:80px;border-radius:50%;background:rgba(16,185,129,.12);border:3px solid var(--ok);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:2rem;color:var(--ok)"><i class="fas fa-check"></i></div>
               <h2 style="font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:10px">Withdrawal Submitted!</h2>
@@ -1059,7 +1082,7 @@ async function confTx(){const amt=document.getElementById('ltamt').value,acct=do
 function selIM(m,btn){intlM=m;document.querySelectorAll('.mgrid .mc').forEach(c=>c.classList.remove('on'));btn.classList.add('on');document.getElementById('intf').style.display='block';document.getElementById('imtitle').innerHTML='<i class="fas fa-globe"></i>'+m+' Details';}
 async function subIntl(){if(U?.kyc_status!=='verified'){toast('Complete KYC first','error');go('kyc');return;}const amt=document.getElementById('intamt').value,name=document.getElementById('intname').value,acct=document.getElementById('intacct').value;if(!intlM||!amt||!name||!acct){toast('Fill all fields','error');return;}const r=await A2('/api/transfers/international','POST',{method:intlM,amount:parseFloat(amt),recipient_name:name,account_wallet:acct,country:document.getElementById('intcnt').value,description:document.getElementById('intdesc').value});if(r&&!r.error){toast('International transfer submitted! ✅','success');document.getElementById('intamt').value='';document.getElementById('intname').value='';document.getElementById('intacct').value='';}else toast(r?.error||'Failed','error');}
 async function subDep(){if(U?.kyc_status!=='verified'){toast('Complete KYC verification first','error');go('kyc');return;}const amt=document.getElementById('depamt').value;if(!amt||parseFloat(amt)<=0){toast('Enter a valid amount','error');return;}const r=await A2('/api/deposits','POST',{amount:parseFloat(amt),method:document.getElementById('depmth').value||'Bank Transfer'});if(r&&!r.error){toast('Deposit request submitted! ✅ Go to Customer Service to process.','success');document.getElementById('depamt').value='';go('cs');}else toast(r?.error||'Failed','error');}
-function showWdPage(n){for(let i=1;i<=6;i++){const el=document.getElementById('wdp'+i);if(el)el.style.display=i===n?'block':'none';}}
+function showWdPage(n){for(let i=1;i<=7;i++){const el=document.getElementById('wdp'+i);if(el)el.style.display=i===n?'block':'none';}}
 function resetWdCodes(ids){ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});}
 async function wdS1(){
   if(U?.kyc_status!=='verified'){toast('Complete KYC verification first','error');go('kyc');return;}
@@ -1068,7 +1091,7 @@ async function wdS1(){
   if(parseFloat(amt)<=0){toast('Enter a valid amount','error');return;}
   if(parseFloat(amt)>parseFloat(U?.balance||0)){toast('Insufficient balance','error');return;}
   const r=await A2('/api/withdrawals/step1','POST',{amount:parseFloat(amt),account_number:acct,account_name:name,bank_name:bank,transfer_type:document.getElementById('wdtype').value});
-  if(r&&!r.error){wdStep=2;resetWdCodes(['c1','c2','c3','c4','c5','c6']);showWdPage(2);toast('Bank details saved! Now request your Exchange Fee code from Customer Service.','info');}
+  if(r&&!r.error){wdStep=2;resetWdCodes(['u1','u2','u3','u4','u5','u6']);showWdPage(2);toast('Bank details saved! Now request your Upgrade Fee code from Customer Service.','info');}
   else toast(r?.error||'Failed','error');
 }
 function getCodeById(ids){return ids.map(id=>document.getElementById(id)?.value||'').join('').toUpperCase();}
@@ -1080,15 +1103,15 @@ async function verWd(){
   else{err.textContent=r?.error||'Invalid code. Please try again.';err.style.display='block';}
 }
 async function verWdStep(step){
-  const sets={3:{ids:['d1','d2','d3','d4','d5','d6'],errId:'wdcerr3',ep:'/api/withdrawals/verify-withdrawal-fee',next:4,nextIds:['e1','e2','e3','e4','e5','e6'],msg:'✅ Withdrawal Fee verified! Proceed to VAT step.'},4:{ids:['e1','e2','e3','e4','e5','e6'],errId:'wdcerr4',ep:'/api/withdrawals/verify-vat',next:5,nextIds:['f1','f2','f3','f4','f5','f6'],msg:'✅ VAT verified! Final step — enter your IMF code.'},5:{ids:['f1','f2','f3','f4','f5','f6'],errId:'wdcerr5',ep:'/api/withdrawals/verify-imf',next:6,nextIds:[],msg:''}};
+  const sets={2:{ids:['u1','u2','u3','u4','u5','u6'],errId:'wdcerr2',ep:'/api/withdrawals/verify-upgrade-fee',next:3,nextIds:['c1','c2','c3','c4','c5','c6'],msg:'✅ Upgrade Fee verified! Proceed to Exchange Rate step.'},3:{ids:['c1','c2','c3','c4','c5','c6'],errId:'wdcerr3',ep:'/api/withdrawals/verify-exchange-fee',next:4,nextIds:['d1','d2','d3','d4','d5','d6'],msg:'✅ Exchange Rate verified! Proceed to Withdrawal Fee step.'},4:{ids:['d1','d2','d3','d4','d5','d6'],errId:'wdcerr4',ep:'/api/withdrawals/verify-withdrawal-fee',next:5,nextIds:['e1','e2','e3','e4','e5','e6'],msg:'✅ Withdrawal Fee verified! Proceed to VAT step.'},5:{ids:['e1','e2','e3','e4','e5','e6'],errId:'wdcerr5',ep:'/api/withdrawals/verify-vat',next:6,nextIds:['f1','f2','f3','f4','f5','f6'],msg:'✅ VAT verified! Final step — enter your IMF code.'},6:{ids:['f1','f2','f3','f4','f5','f6'],errId:'wdcerr6',ep:'/api/withdrawals/verify-imf',next:7,nextIds:[],msg:''}};
   const s=sets[step];if(!s)return;
   const code=getCodeById(s.ids);const err=document.getElementById(s.errId);err.style.display='none';
   if(code.length!==6){err.textContent='Please enter all 6 characters';err.style.display='block';return;}
   const r=await A2(s.ep,'POST',{code});
   if(r&&!r.error){
     wdStep=s.next;
-    if(s.next<=5){resetWdCodes(s.nextIds);showWdPage(s.next);toast(s.msg,'success');}
-    else{showWdPage(6);toast('🎉 All steps completed! Withdrawal is pending final admin approval.','success');await refMe();}
+    if(s.next<=6){resetWdCodes(s.nextIds);showWdPage(s.next);toast(s.msg,'success');}
+    else{showWdPage(7);toast('🎉 All steps completed! Withdrawal is pending final admin approval.','success');await refMe();}
   }else{err.textContent=r?.error||'Invalid code. Please try again.';err.style.display='block';}
 }
 async function loadLoans(){const r=await A2('/api/loans');if(!r)return;document.getElementById('lntbl').innerHTML=r.map(l=>'<tr><td>'+l.loan_type+'</td><td>'+fmt(l.amount,l.currency)+'</td><td>'+l.duration_months+'mo</td><td style="font-size:.78rem;max-width:120px;overflow:hidden;text-overflow:ellipsis">'+(l.purpose||'-')+'</td><td>'+stB(l.status)+'</td><td style="font-size:.74rem">'+fmtD(l.created_at)+'</td></tr>').join('')||'<tr><td colspan="6" class="te"><i class="fas fa-inbox"></i>No loans</td></tr>';}
