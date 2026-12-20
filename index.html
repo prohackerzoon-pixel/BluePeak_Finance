@@ -4,10 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BluePeak Finance — Fast & Stable Banking</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
-:root{--gold:#F0B429;--gold2:#D4991A;--navy:#0A1628;--navy2:#1E3A5F;--bg:#050C18;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);--text:#F0F4FF;--text2:#8B9BB4;--success:#10B981;--r:14px;}
+:root{--gold:#F5B91B;--gold2:#D4991A;--gold-hi:#FFD65A;--navy:#0A1628;--navy2:#1E3A5F;--bg:#07111F;--bg2:#0C1A2B;--card:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);--text:#F5F7FC;--text2:#A5B2C5;--success:#10B981;--r:14px;}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0.001ms!important;animation-iteration-count:1!important;transition-duration:0.001ms!important;scroll-behavior:auto!important;}}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
@@ -252,6 +256,29 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:60px
 @media(max-width:1024px){.hero-visual{display:none;}.hero-content{max-width:100%;}.footer-grid{grid-template-columns:1fr 1fr;}.contact-grid{grid-template-columns:1fr;}.rates-grid{grid-template-columns:1fr 1fr;}}
 @media(max-width:768px){.nav-links,.nav-btns{display:none;}.ham{display:block;}section{padding:60px 5%;}
 .hero{padding:90px 5% 50px;}.hero h1{font-size:2.2rem;}.form-row{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}.footer-grid>*:not(:first-child){display:none;}.rates-grid{grid-template-columns:1fr;}}
+
+/* VIDEO FEATURE PANELS */
+.video-feature{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;margin-bottom:56px;}
+.video-feature.reverse{grid-template-columns:1fr 1.1fr;}
+.video-feature.reverse .vf-media{order:2;}
+.video-feature.reverse .vf-text{order:1;}
+.vf-media{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;border:1px solid var(--border);background:var(--navy);box-shadow:0 20px 50px rgba(0,0,0,.35);}
+.vf-media video{width:100%;height:100%;object-fit:cover;display:block;}
+.vf-media::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,17,31,0) 55%,rgba(7,17,31,.65) 100%);pointer-events:none;}
+.vf-tag{position:absolute;top:14px;left:14px;z-index:2;background:rgba(7,17,31,.65);backdrop-filter:blur(6px);border:1px solid rgba(245,185,27,.3);color:var(--gold);font-size:.72rem;font-weight:600;padding:5px 11px;border-radius:99px;}
+.vf-text h3{font-family:'Playfair Display',serif;font-size:1.7rem;margin-bottom:14px;}
+.vf-text h3 span{color:var(--gold);}
+.vf-text p{color:var(--text2);line-height:1.7;margin-bottom:20px;font-size:.96rem;}
+.vf-cta{display:inline-flex;align-items:center;gap:8px;color:var(--navy);background:linear-gradient(135deg,var(--gold),var(--gold2));padding:12px 22px;border-radius:9px;font-weight:700;text-decoration:none;font-size:.88rem;transition:all .25s;}
+.vf-cta:hover{box-shadow:0 8px 24px rgba(245,185,27,.3);transform:translateY(-2px);}
+.vf-small{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/10;border:1px solid var(--border);box-shadow:0 14px 36px rgba(0,0,0,.3);max-width:380px;}
+.vf-small video{width:100%;height:100%;object-fit:cover;display:block;}
+@media(max-width:860px){.video-feature,.video-feature.reverse{grid-template-columns:1fr;gap:24px;}.video-feature.reverse .vf-media{order:1;}.video-feature.reverse .vf-text{order:2;}.vf-small{max-width:100%;}}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none!important;}}
 </style>
 </head>
 <body>
@@ -384,6 +411,9 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:60px
     <div class="step"><div class="step-num">3</div><h3>Fund Your Account</h3><p>Add money through multiple deposit methods. Your funds are secured and ready for transactions immediately.</p></div>
     <div class="step"><div class="step-num">4</div><h3>Perform Transactions</h3><p>Send money, invest, apply for loans, and manage all your finances seamlessly from your personal dashboard.</p></div>
   </div>
+  <div class="reveal" style="display:flex;justify-content:center;margin-top:40px;">
+    <div class="vf-small"><span class="vf-tag"><i class="fas fa-right-left"></i> Secure Transactions</span><video class="feature-video" muted loop playsinline preload="none" poster="posters/174007-850361313_medium.jpg"><source src="videos/174007-850361313_medium.mp4" type="video/mp4"></video></div>
+  </div>
 </section>
 
 <!-- SERVICES -->
@@ -392,6 +422,14 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:60px
     <div class="sec-label">Our Services</div>
     <div class="sec-title">Everything You <span>Need</span></div>
     <p class="sec-sub">Comprehensive financial services designed to help you grow and protect your wealth.</p>
+  </div>
+  <div class="video-feature reveal">
+    <div class="vf-media"><span class="vf-tag"><i class="fas fa-chart-line"></i> Forex Trading</span><video class="feature-video" muted loop playsinline preload="none" poster="posters/148596-794221551_medium.jpg"><source src="videos/148596-794221551_medium.mp4" type="video/mp4"></video></div>
+    <div class="vf-text">
+      <h3>Trade Global <span>Currency Markets</span></h3>
+      <p>Access live forex trading with competitive spreads, real-time analysis tools, and institutional-grade execution — all from your BluePeak Finance dashboard.</p>
+      <a href="app.html#register" class="vf-cta"><i class="fas fa-arrow-right"></i>Start Trading</a>
+    </div>
   </div>
   <div class="services-grid">
     <div class="svc-card"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600&q=80" alt="Forex"><div class="svc-overlay"><h3>Forex Trading</h3><p>Trade currencies at competitive rates</p></div></div>
@@ -409,6 +447,14 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:60px
     <div class="sec-label">Investment Plans</div>
     <div class="sec-title">Grow Your <span>Wealth</span></div>
     <p class="sec-sub">Choose an investment plan that suits your goals. All returns are automatically credited to your account.</p>
+  </div>
+  <div class="video-feature reverse reveal">
+    <div class="vf-text">
+      <h3>Watch Your <span>Wealth Grow</span></h3>
+      <p>Put your money to work with plans built for every goal, from short-term starter returns to long-horizon wealth building. Every plan is transparent, with fixed terms and guaranteed payouts.</p>
+      <a href="app.html#register" class="vf-cta"><i class="fas fa-arrow-right"></i>Choose a Plan</a>
+    </div>
+    <div class="vf-media"><span class="vf-tag"><i class="fas fa-seedling"></i> Grow Your Wealth</span><video class="feature-video" muted loop playsinline preload="none" poster="posters/3943962-uhd_4096_2160_25fps.jpg"><source src="videos/3943962-uhd_4096_2160_25fps.mp4" type="video/mp4"></video></div>
   </div>
   <div class="plans-grid">
     <div class="plan-card"><div class="plan-name">Starter</div><div class="plan-min">Min. $20</div><div class="plan-return">$120</div><div class="plan-dur">Return in 10 days</div><a href="app.html#register" class="plan-btn">Start Investing</a></div>
@@ -452,11 +498,11 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:60px
   </div>
   <div class="testi-grid">
     <div class="testi-card"><div class="stars">★★★★★</div><p>"BluePeak Finance is one of the most reliable platforms I have ever used. The transfers are instant and the support team is always available."</p><div class="testi-author"><div class="testi-av">OT</div><div><div class="testi-name">Oliver Thompson</div><div class="testi-loc">United Kingdom</div></div></div></div>
-    <div class="testi-card"><div class="stars">★★★★★</div><p>"I invested in the Gold plan and received my full return on time. The platform is secure, professional, and easy to use. Highly recommended!"</p><div class="testi-author"><div class="testi-av">AM</div><div><div class="testi-name">Amara Mensah</div><div class="testi-loc">Ghana</div></div></div></div>
-    <div class="testi-card"><div class="stars">★★★★★</div><p>"The international transfer feature saved me so much in fees. BluePeak Finance is truly a game changer for people who send money abroad regularly."</p><div class="testi-author"><div class="testi-av">KA</div><div><div class="testi-name">Kofi Asante</div><div class="testi-loc">Nigeria</div></div></div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p>"I invested in the Gold plan and received my full return on time. The platform is secure, professional, and easy to use. Highly recommended!"</p><div class="testi-author"><div class="testi-av">AM</div><div><div class="testi-name">Amara Mensah</div><div class="testi-loc">Canada</div></div></div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p>"The international transfer feature saved me so much in fees. BluePeak Finance is truly a game changer for people who send money abroad regularly."</p><div class="testi-author"><div class="testi-av">KA</div><div><div class="testi-name">Kofi Asante</div><div class="testi-loc">Australia</div></div></div></div>
     <div class="testi-card"><div class="stars">★★★★★</div><p>"Customer service is excellent. They responded within minutes when I had an issue. The KYC process was smooth and the dashboard is beautiful."</p><div class="testi-author"><div class="testi-av">SJ</div><div><div class="testi-name">Sarah Johnson</div><div class="testi-loc">United States</div></div></div></div>
-    <div class="testi-card"><div class="stars">★★★★★</div><p>"I love how the virtual cards work. I can make online purchases safely without exposing my main account. BluePeak Finance has thought of everything."</p><div class="testi-author"><div class="testi-av">RM</div><div><div class="testi-name">Raj Mehta</div><div class="testi-loc">India</div></div></div></div>
-    <div class="testi-card"><div class="stars">★★★★★</div><p>"The loan application was approved within 24 hours. The process is straightforward, transparent, and the rates are very competitive. 10/10!"</p><div class="testi-author"><div class="testi-av">FD</div><div><div class="testi-name">Fatima Diallo</div><div class="testi-loc">Senegal</div></div></div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p>"I love how the virtual cards work. I can make online purchases safely without exposing my main account. BluePeak Finance has thought of everything."</p><div class="testi-author"><div class="testi-av">RM</div><div><div class="testi-name">Raj Mehta</div><div class="testi-loc">United Kingdom</div></div></div></div>
+    <div class="testi-card"><div class="stars">★★★★★</div><p>"The loan application was approved within 24 hours. The process is straightforward, transparent, and the rates are very competitive. 10/10!"</p><div class="testi-author"><div class="testi-av">FD</div><div><div class="testi-name">Fatima Diallo</div><div class="testi-loc">France</div></div></div></div>
   </div>
 </section>
 
@@ -489,6 +535,9 @@ footer{background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:60px
         <div class="contact-item"><div class="contact-icon"><i class="fas fa-location-dot"></i></div><div><h4>Our Headquarters</h4><p>214 North Tryon Street, Charlotte,<br>North Carolina, 28202</p></div></div>
         <div class="contact-item"><div class="contact-icon"><i class="fas fa-envelope"></i></div><div><h4>Email Us</h4><p>bluepeakfinance02@gmail.com</p></div></div>
         <div class="contact-item"><div class="contact-icon"><i class="fas fa-headset"></i></div><div><h4>Live Support</h4><p>Use the chat widget at the bottom right<br>We respond within minutes</p></div></div>
+      </div>
+      <div class="reveal" style="margin-top:28px;">
+        <div class="vf-small"><span class="vf-tag"><i class="fas fa-building"></i> BluePeak Finance</span><video class="feature-video" muted loop playsinline preload="none" poster="posters/137253-766326177_medium.jpg"><source src="videos/137253-766326177_medium.mp4" type="video/mp4"></video></div>
       </div>
     </div>
     <div>
@@ -749,6 +798,31 @@ function sendChat() {
     chatReplying = false;
   }, 1200);
 }
+
+// FEATURE VIDEOS: lazy-load, play only while visible, pause offscreen (never autoplay all 4 at once)
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.feature-video').forEach((video) => {
+  const src = video.querySelector('source').getAttribute('src');
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        if (!video.src && !video.currentSrc) { video.src = src; video.load(); }
+        if (!prefersReducedMotion) video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: .3 });
+  videoObserver.observe(video);
+});
+
+// SCROLL REVEAL
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) { entry.target.classList.add('in'); revealObserver.unobserve(entry.target); }
+  });
+}, { threshold: .15 });
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 </script>
 </body>
 </html>
